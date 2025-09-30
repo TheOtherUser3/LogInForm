@@ -16,6 +16,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -27,7 +28,6 @@ import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -44,6 +44,9 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.TextFieldDefaults
+
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -83,8 +86,15 @@ fun LoginFormScreen() {
     Scaffold(
         topBar = {
             CenterAlignedTopAppBar(
-                title = { Text("Login", style = MaterialTheme.typography.titleLarge) }
+                title = { Text("Login", style = MaterialTheme.typography.titleLarge) },
+                colors = TopAppBarDefaults.centerAlignedTopAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.surface,
+                    titleContentColor = MaterialTheme.colorScheme.onSurface,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onSurface,
+                    actionIconContentColor = MaterialTheme.colorScheme.onSurface
+                )
             )
+
         },
         snackbarHost = { SnackbarHost(snackbarHostState) }
     ) { innerPadding ->
@@ -111,17 +121,32 @@ fun LoginFormScreen() {
                     if (usernameError != null && it.isNotBlank()) usernameError = null
                 },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Username") },
+                label = { Text("Username", style = MaterialTheme.typography.labelMedium) },
                 singleLine = true,
                 isError = usernameError != null,
                 supportingText = {
-                    if (usernameError != null) Text(usernameError!!, color = MaterialTheme.colorScheme.error)
+                    if (usernameError != null)
+                        Text(
+                            usernameError!!,
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.labelSmall
+                        )
                 },
                 keyboardOptions = KeyboardOptions(
                     imeAction = ImeAction.Next,
                     keyboardType = KeyboardType.Text
+                ),
+                colors = TextFieldDefaults.colors(
+                    focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+                    unfocusedIndicatorColor = MaterialTheme.colorScheme.outline,
+                    errorIndicatorColor = MaterialTheme.colorScheme.error,
+                    focusedLabelColor = MaterialTheme.colorScheme.primary,
+                    cursorColor = MaterialTheme.colorScheme.primary,
+                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface
                 )
             )
+
 
             // Password
             OutlinedTextField(
@@ -131,22 +156,27 @@ fun LoginFormScreen() {
                     if (passwordError != null && it.isNotBlank()) passwordError = null
                 },
                 modifier = Modifier.fillMaxWidth(),
-                label = { Text("Password") },
+                label = { Text("Password", style = MaterialTheme.typography.labelMedium) },
                 singleLine = true,
                 isError = passwordError != null,
                 supportingText = {
-                    if (passwordError != null) Text(passwordError!!, color = MaterialTheme.colorScheme.error)
+                    if (passwordError != null)
+                        Text(
+                            passwordError!!,
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.labelSmall
+                        )
                 },
                 visualTransformation = if (showPassword) VisualTransformation.None else PasswordVisualTransformation(),
                 trailingIcon = {
-                    // Use short text for toggle
                     TextButton(
                         onClick = { showPassword = !showPassword },
                         contentPadding = PaddingValues(0.dp)
                     ) {
                         Text(
                             if (showPassword) "Hide" else "Show",
-                            style = MaterialTheme.typography.labelSmall
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary
                         )
                     }
                 },
@@ -154,18 +184,35 @@ fun LoginFormScreen() {
                     imeAction = ImeAction.Done,
                     keyboardType = KeyboardType.Password
                 ),
-                keyboardActions = KeyboardActions(onDone = { submit() })
+                keyboardActions = KeyboardActions(onDone = { submit() }),
+                colors = TextFieldDefaults.colors(
+                    focusedIndicatorColor = MaterialTheme.colorScheme.primary,
+                    unfocusedIndicatorColor = MaterialTheme.colorScheme.outline,
+                    errorIndicatorColor = MaterialTheme.colorScheme.error,
+                    focusedLabelColor = MaterialTheme.colorScheme.primary,
+                    cursorColor = MaterialTheme.colorScheme.primary,
+                    focusedTextColor = MaterialTheme.colorScheme.onSurface,
+                    unfocusedTextColor = MaterialTheme.colorScheme.onSurface
+                )
             )
+
 
             Spacer(Modifier.height(8.dp))
 
             Button(
                 onClick = { submit() },
                 modifier = Modifier.fillMaxWidth(),
-                enabled = true
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.primary,
+                    contentColor = MaterialTheme.colorScheme.onPrimary,
+                    disabledContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    disabledContentColor = MaterialTheme.colorScheme.onSurfaceVariant
+                ),
+                shape = MaterialTheme.shapes.medium
             ) {
                 Text("Sign In", style = MaterialTheme.typography.labelLarge)
             }
+
         }
     }
 }
